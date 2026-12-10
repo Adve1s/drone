@@ -13,3 +13,4 @@ target_sources(drone_sim
 )
 
 target_compile_features(drone_sim PUBLIC cxx_std_20)
+target_link_libraries(drone_sim PRIVATE drone_warnings)
