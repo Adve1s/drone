@@ -23,3 +23,4 @@ endif()
 
 add_subdirectory(sim)
 add_subdirectory(app)
+add_subdirectory(sandbox)
