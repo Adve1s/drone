@@ -1,0 +1,8 @@
+#pragma once
+
+namespace sim {
+struct Vec2 {
+  double x = 0.0;
+  double y = 0.0;
+};
+} // namespace sim
