@@ -87,8 +87,8 @@ int main() {
     DrawRectangleV(to_raylib(draw_position), to_raylib(previous.size), MAROON);
     DrawFPS(10, 10);
     DrawText(std::format("Steps this frame: {}", steps_this_frame).c_str(), 10, 30, 20, DARKGRAY);
-    DrawText(std::format("Simulation time: {:.2f}", step_counter * sim::fixed_dt).c_str(), 10, 50, 20,
-             DARKGRAY);
+    DrawText(std::format("Simulation time: {:.2f}", step_counter * sim::fixed_dt).c_str(), 10, 50,
+             20, DARKGRAY);
     EndDrawing();
   }
 
