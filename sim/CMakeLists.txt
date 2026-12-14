@@ -11,6 +11,7 @@ target_sources(drone_sim
     FILES
       include/sim/vec2.h
       include/sim/box.h
+      include/sim/timing.h
 )
 
 target_compile_features(drone_sim PUBLIC cxx_std_20)

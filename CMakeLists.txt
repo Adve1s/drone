@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.25)
+cmake_minimum_required(VERSION 3.25...4.2)
 
 project(Drone)
 
@@ -23,3 +23,4 @@ endif()
 
 add_subdirectory(sim)
 add_subdirectory(app)
+add_subdirectory(sandbox)
