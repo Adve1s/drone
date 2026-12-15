@@ -27,7 +27,3 @@ Interpolation is done to smoothen transitions between frames. Because sim step t
 ## Sim time
 Simulation time is calculated from step count and fixed delta, because raw time calculation wouldn't be accurate enough.
 Because each loops `fixed_dt` is an `double` and they can't be stored exactly, so small errors add up with each loop.
-
-## Controls
-Arrow keys - box movement.
-1-4 - FPS cap swapping.
