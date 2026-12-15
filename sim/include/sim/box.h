@@ -12,5 +12,5 @@ struct BoxCommand {
   double thrust = 0.0; // newtons straight up
 };
 Box step(Box box, BoxCommand command, double dt); // dt in seconds
-double bottom_height(const Box& box); // metre, height of the box's bottom above the floor
+double bottom_height(const Box& box); // metres, height of the box's bottom above the floor
 } // namespace sim
