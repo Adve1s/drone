@@ -12,7 +12,7 @@ Newton's 2nd law turns the net force into acceleration: `a = F_net / m`.
 The same force gives a heavier body less acceleration. When thrust equals the weight, `F_net = 0` and `a = 0`, so the velocity stays the same. The body doesn't stop but keeps moving at the same speed.
 
 ## One step
-Each step moves the sim forward by `dt` (see `game_loop.md`):
+Each step moves the sim forward by `dt` (see [game_loop.md](docs/game_loop.md)):
 
 1. `F_net = T - m * g`
 2. `a = F_net / m`
