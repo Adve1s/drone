@@ -1,4 +1,5 @@
 #include <cmath>
+#include <format>
 #include <iostream>
 
 namespace {
@@ -23,24 +24,28 @@ double energy(const SpringState& state) { // joules
 }
 
 SpringState step_explicit(SpringState state) {
+  const double acc = acceleration(state);
   state.position += state.velocity * dt;
-  state.velocity += acceleration(state) * dt;
+  state.velocity += acc * dt;
   return state;
-};
+}
 
 SpringState step_semi_implicit(SpringState state) {
   state.velocity += acceleration(state) * dt;
   state.position += state.velocity * dt;
   return state;
-};
+}
 
 SpringState step_average_velocity(SpringState state) {
   SpringState pos_first = state;
+  const double acc = acceleration(pos_first);
   pos_first.position += pos_first.velocity * dt;
-  pos_first.velocity += acceleration(pos_first) * dt;
+  pos_first.velocity += acc * dt;
+
   SpringState vel_first = state;
   vel_first.velocity += acceleration(vel_first) * dt;
   vel_first.position += vel_first.velocity * dt;
+
   state.position = (pos_first.position + vel_first.position) / 2;
   state.velocity = (pos_first.velocity + vel_first.velocity) / 2;
   return state;
@@ -53,20 +58,18 @@ int main() {
   const int steps_per_print = static_cast<int>(std::lround(print_interval / dt));
 
   SpringState explicit_state = start;
-  SpringState semi_implicit = start;
-  SpringState avarage = start;
+  SpringState semi_implicit_state = start;
+  SpringState average_state = start;
 
-  for (int i = 0; i < step_count; ++i) {
+  for (int i = 1; i <= step_count; ++i) {
     explicit_state = step_explicit(explicit_state);
-    semi_implicit = step_semi_implicit(semi_implicit);
-    avarage = step_average_velocity(avarage);
+    semi_implicit_state = step_semi_implicit(semi_implicit_state);
+    average_state = step_average_velocity(average_state);
     if (i % steps_per_print == 0) {
-      std::cout << "Time: " << dt * i << "s" << std::endl;
-      std::cout << "Explicit: " << energy(explicit_state) << "J" << std::endl;
-      std::cout << "Semi-implicit: " << energy(semi_implicit) << "J" << std::endl;
-      std::cout << "avarage: " << energy(avarage) << "J" << std::endl;
+      const double elapsed_time = i * dt; // seconds
+      std::cout << std::format("{:4.1f} s {:14.4f} J {:12.4f} J {:12.4f} J\n", elapsed_time,
+                               energy(explicit_state), energy(semi_implicit_state),
+                               energy(average_state));
     }
   }
-
-  // three copies of start, one per method, stepped side by side
 }
