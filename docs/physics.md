@@ -20,7 +20,9 @@ Each step moves the sim forward by `dt` (see [game_loop.md](docs/game_loop.md)):
 4. `y_new = y + v_new * dt`: position moves by the **new** velocity * time
 5. Floor check (below)
 
-This order (velocity first, then position with the new velocity) is called **semi-implicit Euler**.
+This order (velocity first, then position with the new velocity) is called **semi-implicit Euler**. It's the standard method in game physics. It needs the forces only once per step, from the current state, and it stays stable for motion that swings back and forth, because it doesn't build up energy over time.
+
+Its error is proportional to `dt`. With a constant acceleration `a`, the position ends up exactly `½·a·t·dt` too far after time `t`.
 
 ## Floor
 The floor is at `y = 0`. If the bottom of the body ends a step below it, the body is put back on the floor and its downward velocity is set to 0. This stands in for the floor pushing back (the normal force), without calculating that force.
