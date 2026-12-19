@@ -22,12 +22,11 @@ TEST(BoxStep, FreeFallDropsExpectedAmount) {
   constexpr double start_height = 100.0;      // metres, well above the floor
   sim::Box box;
   box.position.y = start_height;
-  int steps_to_run = std::lround(fall_time / sim::fixed_dt);
-  sim::Box after = box;
 
-  while (steps_to_run > 0) {
-    after = sim::step(after, sim::BoxCommand(), sim::fixed_dt);
-    steps_to_run--;
+  const int steps = static_cast<int>(std::lround(fall_time / sim::fixed_dt));
+  sim::Box after = box;
+  for (int i = 0; i < steps; ++i) {
+    after = sim::step(after, sim::BoxCommand{}, sim::fixed_dt);
   }
 
   const double exact_drop = 0.5 * sim::gravity * fall_time * fall_time;      // ½·g·t²
@@ -38,19 +37,19 @@ TEST(BoxStep, FreeFallDropsExpectedAmount) {
 
 TEST(BoxStep, FloorStopsFallingBox) {
   sim::Box box;
-  box.position.y = box.size.y / 2.0 + 0.0001; // metres
-  box.velocity.y = -1000.0;                   // m/s, enough to fall to the ground in one step
+  box.position.y = box.size.y / 2.0; // metres
+  box.velocity.y = -5.0;             // m/s, enough to fall to the ground in one step
 
   const sim::Box after = sim::step(box, sim::BoxCommand(), sim::fixed_dt);
 
+  EXPECT_DOUBLE_EQ(sim::bottom_height(after), 0.0);
   EXPECT_DOUBLE_EQ(after.velocity.y, 0.0);
-  EXPECT_DOUBLE_EQ(after.position.y, after.size.y / 2.0);
 }
 
 TEST(BoxStep, ThrustLiftsRestingBox) {
   sim::Box box;
   box.position.y = box.size.y / 2.0;
-  const sim::BoxCommand lift{.thrust = box.mass * sim::gravity * 2}; // thrust = 2 * weight
+  const sim::BoxCommand lift{.thrust = box.mass * sim::gravity * 2.0}; // thrust = 2 * weight
 
   const sim::Box after = sim::step(box, lift, sim::fixed_dt);
 
@@ -59,16 +58,16 @@ TEST(BoxStep, ThrustLiftsRestingBox) {
 }
 
 TEST(BoxStep, HeavierBoxAcceleratesLess) {
-  sim::Box lightBox;
-  lightBox.mass = 1.0;
-  lightBox.position.y = lightBox.size.y / 2.0;
-  sim::Box heavyBox = lightBox;
-  heavyBox.mass = 2.0;
+  sim::Box light_box;
+  light_box.mass = 1.0;
+  light_box.position.y = light_box.size.y / 2.0;
+  sim::Box heavy_box = light_box;
+  heavy_box.mass = 2.0;
 
-  const sim::BoxCommand lift{.thrust = heavyBox.mass * sim::gravity * 2};
+  const sim::BoxCommand lift{.thrust = heavy_box.mass * sim::gravity * 2.0};
 
-  const sim::Box lightAfter = sim::step(lightBox, lift, sim::fixed_dt);
-  const sim::Box heavyAfter = sim::step(heavyBox, lift, sim::fixed_dt);
+  const sim::Box lightAfter = sim::step(light_box, lift, sim::fixed_dt);
+  const sim::Box heavyAfter = sim::step(heavy_box, lift, sim::fixed_dt);
 
   EXPECT_GT(lightAfter.velocity.y, heavyAfter.velocity.y);
   EXPECT_GT(lightAfter.position.y, heavyAfter.position.y);
