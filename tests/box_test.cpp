@@ -66,9 +66,9 @@ TEST(BoxStep, HeavierBoxAcceleratesLess) {
 
   const sim::BoxCommand lift{.thrust = heavy_box.mass * sim::gravity * 2.0};
 
-  const sim::Box lightAfter = sim::step(light_box, lift, sim::fixed_dt);
-  const sim::Box heavyAfter = sim::step(heavy_box, lift, sim::fixed_dt);
+  const sim::Box light_after = sim::step(light_box, lift, sim::fixed_dt);
+  const sim::Box heavy_after = sim::step(heavy_box, lift, sim::fixed_dt);
 
-  EXPECT_GT(lightAfter.velocity.y, heavyAfter.velocity.y);
-  EXPECT_GT(lightAfter.position.y, heavyAfter.position.y);
+  EXPECT_GT(light_after.velocity.y, heavy_after.velocity.y);
+  EXPECT_GT(light_after.position.y, heavy_after.position.y);
 }
